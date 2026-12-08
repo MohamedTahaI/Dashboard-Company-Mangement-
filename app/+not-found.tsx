@@ -1,17 +1,18 @@
 import { Link, Stack } from 'expo-router';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { Text, View } from '@/components/Themed';
+import { AppText } from '@/src/components/ui';
+import { palette, space } from '@/src/theme';
 
 export default function NotFoundScreen() {
   return (
     <>
-      <Stack.Screen options={{ title: 'Oops!' }} />
+      <Stack.Screen options={{ title: 'الصفحة غير موجودة' }} />
       <View style={styles.container}>
-        <Text style={styles.title}>This screen doesn't exist.</Text>
+        <AppText size={22} weight="bold">هذه الصفحة غير موجودة.</AppText>
 
-        <Link href="/" style={styles.link}>
-          <Text style={styles.linkText}>Go to home screen!</Text>
+        <Link href="/(tabs)" style={styles.link}>
+          <AppText color={palette.primary} weight="semi">العودة إلى الرئيسية</AppText>
         </Link>
       </View>
     </>
@@ -19,22 +20,6 @@ export default function NotFoundScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  link: {
-    marginTop: 15,
-    paddingVertical: 15,
-  },
-  linkText: {
-    fontSize: 14,
-    color: '#2e78b7',
-  },
+  container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: space.lg, backgroundColor: palette.background, gap: 12 },
+  link: { marginTop: 10, paddingVertical: 13, paddingHorizontal: 20, backgroundColor: palette.mintSoft, borderRadius: 999 },
 });
